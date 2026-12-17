@@ -33,3 +33,26 @@ export const titleEmployeeOptimizeLogin =
 
 export const titleEmployeeInformationLogin =
     'Mantén la información organizada y siempre disponible.';
+
+// código de acceso
+export const titleAccessCode = 'Código de acceso';
+export const titleAccessCodeHelp =
+    'Escribe tu código de 6 números. Si es tu primera vez, usa el que te entregó tu empresa.';
+export const titleAccessCodeFormat = 'El código tiene 6 números.';
+export const titleForgotAccessCode = 'Olvidé mi código';
+export const titleAccessCodeResetSent =
+    'Le avisamos al administrador de tu empresa. Pídele tu código nuevo.';
+export const titleBackLogin = 'Volver';
+export const titleShowAccessCode = 'Mostrar código';
+export const titleHideAccessCode = 'Ocultar código';
+export const titleChangeAccessCode = 'Crea tu código';
+export const titleChangeAccessCodeHelp =
+    'El código que usaste es temporal. Elige uno de 6 números que solo tú conozcas; lo usarás cada vez que ingreses.';
+export const titleNewAccessCode = 'Código nuevo';
+export const titleConfirmAccessCode = 'Repite el código nuevo';
+export const titleAccessCodeSame = 'Elige uno distinto al código temporal.';
+export const titleAccessCodeWeak =
+    'Es fácil de adivinar: evita números seguidos, repetidos o de tu cédula.';
+export const titleAccessCodeMismatch = 'Los dos códigos no coinciden.';
+export const titleSaveAccessCode = 'Guardar e ingresar';
+export const titleSavingAccessCode = 'Guardando...';

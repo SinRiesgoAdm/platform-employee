@@ -14,6 +14,8 @@ import {
     connectSecurity,
     titleApp,
     titleDotApp,
+    titleAccessCode,
+    titleChangeAccessCode,
     titleEmployeeAllLogin,
     titleEmployeeCentralDataLogin,
     titleEmployeeChooseEnterpriseLogin,
@@ -27,27 +29,52 @@ import {
     titleEmployeeSystemLogin,
     titleEmployeeWelcomeLogin,
 } from '@/i18n/locales/es';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { useReturnTo } from '@/shared/hooks/useReturnTo.ts';
 import { useEmployeeEnterprises } from '@/features/auth/hooks/useEmployeeEnterprises.ts';
 import { useLoginEmployee } from '@/features/auth/hooks/useLoginEmployee.ts';
 import { LoginUidForm } from '@/features/auth/components/login-uid-form.tsx';
+import { useChangeAccessCode } from '@/features/auth/hooks/useChangeAccessCode.ts';
+import { useRequestAccessCodeReset } from '@/features/auth/hooks/useRequestAccessCodeReset.ts';
 import { EnterpriseSelector } from '@/features/auth/components/enterprise-selector.tsx';
+import { LoginCodeForm } from '@/features/auth/components/login-code-form.tsx';
+import { ChangeCodeForm } from '@/features/auth/components/change-code-form.tsx';
+import type { EmployeeEnterprise } from '@/features/auth/types/auth-res.ts';
+
+type LoginStep = 'uid' | 'enterprise' | 'code' | 'change-code';
+
+const STEP_TITLES: Record<LoginStep, string> = {
+    uid: titleEmployeeInitSessionLogin,
+    enterprise: titleEmployeeChooseEnterpriseLogin,
+    code: titleAccessCode,
+    'change-code': titleChangeAccessCode,
+};
 
 export const LoginPage = () => {
     const navigate = useNavigate();
     const returnTo = useReturnTo();
     const [uid, setUid] = useState('');
     const enterprisesMutation = useEmployeeEnterprises();
+    const [enterprise, setEnterprise] = useState<EmployeeEnterprise | null>(
+        null,
+    );
     const loginMutation = useLoginEmployee();
+    const changeCodeMutation = useChangeAccessCode();
+    const resetMutation = useRequestAccessCodeReset();
 
-    // Los errores (cédula no encontrada, sin conexión...) ya los muestra el
-    // interceptor de clientHttp; aquí solo se decide el siguiente paso.
-    const loginWithEnterprise = (employeeUid: string, enterpriseId: number) => {
+    // Los errores (cédula no encontrada, código incorrecto...) ya los muestra
+    // el interceptor de clientHttp; aquí solo se decide el siguiente paso.
+    const goToApp = () => navigate(returnTo, { replace: true });
+
+    const handleCodeSubmit = (enterpriseId: number, code: string) => {
         loginMutation.mutate(
-            { uid: employeeUid, enterpriseId },
-            { onSuccess: () => navigate(returnTo, { replace: true }) },
+            { uid, enterpriseId, code },
+            {
+                onSuccess: ({ mustChangeCode }) => {
+                    if (!mustChangeCode) goToApp();
+                },
+            },
         );
     };
 
@@ -56,23 +83,104 @@ export const LoginPage = () => {
         enterprisesMutation.mutate(employeeUid, {
             onSuccess: (enterprises) => {
                 // Con una sola empresa no hay nada que elegir
-                if (enterprises.length === 1) {
-                    loginWithEnterprise(employeeUid, enterprises[0].id);
-                }
+                if (enterprises.length === 1) setEnterprise(enterprises[0]);
             },
         });
     };
 
+    const enterprises = enterprisesMutation.data ?? [];
+
+    // Desde el código se vuelve a elegir empresa o, si solo hay una, a la cédula
     const handleBack = () => {
-        enterprisesMutation.reset();
+        if (!enterprise || enterprises.length === 1) {
+            enterprisesMutation.reset();
+        }
+        setEnterprise(null);
         loginMutation.reset();
+        resetMutation.reset();
     };
 
-    const enterprises = enterprisesMutation.data ?? [];
-    const isChoosingEnterprise = enterprises.length > 1;
-    const selectingId = loginMutation.isPending
-        ? (loginMutation.variables?.enterpriseId ?? null)
+    // El código temporal solo vive en memoria, hasta que se cambia
+    const temporaryCode = loginMutation.data?.mustChangeCode
+        ? loginMutation.variables.code
         : null;
+
+    const renderStep = (): { step: LoginStep; content: ReactNode } => {
+        if (enterprise && temporaryCode !== null) {
+            return {
+                step: 'change-code',
+                content: (
+                    <ChangeCodeForm
+                        uid={uid}
+                        currentCode={temporaryCode}
+                        isSubmitting={changeCodeMutation.isPending}
+                        onSubmit={(values) =>
+                            changeCodeMutation.mutate(
+                                {
+                                    uid,
+                                    enterpriseId: enterprise.id,
+                                    currentCode: temporaryCode,
+                                    ...values,
+                                },
+                                { onSuccess: goToApp },
+                            )
+                        }
+                        onBack={handleBack}
+                    />
+                ),
+            };
+        }
+
+        if (enterprise) {
+            return {
+                step: 'code',
+                content: (
+                    <LoginCodeForm
+                        enterpriseName={enterprise.name}
+                        isSubmitting={loginMutation.isPending}
+                        isRequestingReset={resetMutation.isPending}
+                        isResetRequested={resetMutation.isSuccess}
+                        onSubmit={(code) =>
+                            handleCodeSubmit(enterprise.id, code)
+                        }
+                        onForgot={() =>
+                            resetMutation.mutate({
+                                uid,
+                                enterpriseId: enterprise.id,
+                            })
+                        }
+                        onBack={handleBack}
+                    />
+                ),
+            };
+        }
+
+        if (enterprises.length > 1) {
+            return {
+                step: 'enterprise',
+                content: (
+                    <EnterpriseSelector
+                        enterprises={enterprises}
+                        onSelect={setEnterprise}
+                        onBack={handleBack}
+                    />
+                ),
+            };
+        }
+
+        return {
+            step: 'uid',
+            content: (
+                <LoginUidForm
+                    defaultUid={uid}
+                    isSubmitting={enterprisesMutation.isPending}
+                    onSubmit={handleUidSubmit}
+                />
+            ),
+        };
+    };
+
+    const { step, content } = renderStep();
 
     return (
         <main className="min-h-screen bg-background font-sans lg:grid lg:grid-cols-[1.05fr_1fr]">
@@ -149,11 +257,9 @@ export const LoginPage = () => {
                                 {titleEmployeeWelcomeLogin}
                             </p>
                             <CardTitle className="font-display text-3xl font-semibold tracking-tight">
-                                {isChoosingEnterprise
-                                    ? titleEmployeeChooseEnterpriseLogin
-                                    : titleEmployeeInitSessionLogin}
+                                {STEP_TITLES[step]}
                             </CardTitle>
-                            {!isChoosingEnterprise && (
+                            {step === 'uid' && (
                                 <CardDescription>
                                     {titleEmployeeStartDataLogin}
                                 </CardDescription>
@@ -161,25 +267,7 @@ export const LoginPage = () => {
                         </CardHeader>
 
                         <CardContent>
-                            {isChoosingEnterprise ? (
-                                <EnterpriseSelector
-                                    enterprises={enterprises}
-                                    selectingId={selectingId}
-                                    onSelect={(enterpriseId) =>
-                                        loginWithEnterprise(uid, enterpriseId)
-                                    }
-                                    onBack={handleBack}
-                                />
-                            ) : (
-                                <LoginUidForm
-                                    defaultUid={uid}
-                                    isSubmitting={
-                                        enterprisesMutation.isPending ||
-                                        loginMutation.isPending
-                                    }
-                                    onSubmit={handleUidSubmit}
-                                />
-                            )}
+                            {content}
 
                             <Separator className="my-6" />
 

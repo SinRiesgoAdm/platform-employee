@@ -1,16 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
+import { loginAction } from '@/features/auth/action/login-action.ts';
 import { useAuthStore } from '@/features/auth/store/auth-store.tsx';
 
-interface LoginVariables {
-    uid: string;
-    enterpriseId: number;
-}
-
 export const useLoginEmployee = () => {
-    const login = useAuthStore((state) => state.login);
+    const startSession = useAuthStore((state) => state.startSession);
 
     return useMutation({
-        mutationFn: ({ uid, enterpriseId }: LoginVariables) =>
-            login(uid, enterpriseId),
+        mutationFn: loginAction,
+        // Sin sesión = código temporal: primero hay que cambiarlo
+        onSuccess: ({ session }) => {
+            if (session) startSession(session);
+        },
     });
 };

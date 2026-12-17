@@ -2,7 +2,7 @@ import { User } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Label } from '@/shared/components/ui/label.tsx';
 import { Input } from '@/shared/components/ui/input.tsx';
-import { Button } from '@/shared/components/ui/button.tsx';
+import { AuthSubmitButton } from '@/features/auth/components/auth-submit-button.tsx';
 import {
     titleCCEmployee,
     titleEmployeeButtonSearchingLogin,
@@ -60,20 +60,11 @@ export const LoginUidForm = ({ defaultUid, isSubmitting, onSubmit }: Props) => {
                 )}
             </div>
 
-            <Button
-                type="submit"
-                size="lg"
-                disabled={isSubmitting}
-                className="w-full font-display text-brand-foreground transition-transform hover:-translate-y-0.5"
-                style={{
-                    background: 'var(--gradient-brand)',
-                    boxShadow: 'var(--shadow-panel)',
-                }}
-            >
+            <AuthSubmitButton disabled={isSubmitting}>
                 {isSubmitting
                     ? titleEmployeeButtonSearchingLogin
                     : titleEmployeeButtonStartLogin}
-            </Button>
+            </AuthSubmitButton>
         </form>
     );
 };
