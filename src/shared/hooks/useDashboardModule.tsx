@@ -7,6 +7,7 @@ import {
     Bus,
     ShieldPlus,
     FolderOpen,
+    FileSignature,
 } from 'lucide-react';
 import { useDashboardStore } from '@/features/dashboard/store/dashboard-store.ts';
 import { useAuthStore } from '@/features/auth/store/auth-store.tsx';
@@ -20,6 +21,7 @@ export function useDashboardModules() {
         getPendingRouteDispatch,
         getPendingPreoperationalCount,
         getPermissionsCanPreoperational,
+        getPendingFirmDocuments,
     } = useDashboardStore();
 
     const { isPevActive } = useAuthStore();
@@ -94,6 +96,17 @@ export function useDashboardModules() {
             description: 'Historial y certificados',
             icon: FolderOpen,
             to: '/profile/documents',
+        },
+        {
+            title: 'Firmar documentos',
+            isEnabled: true,
+            badge:
+                getPendingFirmDocuments() > 0
+                    ? String(getPendingFirmDocuments())
+                    : undefined,
+            description: 'Entregas de EPP y actas',
+            icon: FileSignature,
+            to: '/dashboard/documents-firm',
         },
     ];
 }
