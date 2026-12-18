@@ -10,6 +10,7 @@ type DashboardStore = {
     pendingMorbidityCount: number;
     pendingDocuments: number;
     pendingPreoperationalCount: number;
+    pendingFirmDocuments: number;
 
     // permissions
     canInspections: boolean;
@@ -22,6 +23,7 @@ type DashboardStore = {
     getPendingDocumentCount: () => number;
     getPendingPreoperationalCount: () => number;
     getPendingRouteDispatch: () => number;
+    getPendingFirmDocuments: () => number;
 
     // getter permission
     getPermissionsCanInspections: () => boolean;
@@ -40,6 +42,7 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
     pendingMorbidityCount: 0,
     pendingPreoperationalCount: 0,
     pendingDocuments: 0,
+    pendingFirmDocuments: 0,
 
     // permissions
     canInspections: false,
@@ -52,6 +55,7 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
     getPendingMorbidityCount: () => get().pendingMorbidityCount,
     getPendingPreoperationalCount: () => get().pendingPreoperationalCount,
     getPendingDocumentCount: () => get().pendingAdditionalDataCount,
+    getPendingFirmDocuments: () => get().pendingFirmDocuments,
     getPermissionsCanInspections: () => get().canInspections,
     getPermissionsCanPreoperational: () => get().canPreoperational,
 
@@ -67,6 +71,7 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
                 pendingMorbidityCount: data.pendingMorbidityCount,
                 pendingDocuments: data.pendingDocuments,
                 pendingPreoperationalCount: data.pendingPreoperationalCount,
+                pendingFirmDocuments: data.pendingFirmDocuments,
                 canInspections: data.permissions.canInspections,
                 canPreoperational: data.permissions.canPreoperational,
             });
@@ -82,6 +87,7 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
                 pendingDocuments: 0,
                 pendingMorbidityCount: 0,
                 pendingPreoperationalCount: 0,
+                pendingFirmDocuments: 0,
 
                 canInspections: false,
                 canPreoperational: false,
@@ -96,13 +102,15 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
             pendingRouteDispatch,
             pendingDocuments,
             pendingPreoperationalCount,
+            pendingFirmDocuments,
         } = get();
         return (
             pendingTrainingCount +
             pendingBatteriesCount +
             pendingRouteDispatch +
             pendingDocuments +
-            pendingPreoperationalCount
+            pendingPreoperationalCount +
+            pendingFirmDocuments
         );
     },
     getTotalBadgesBatteries: () => {
