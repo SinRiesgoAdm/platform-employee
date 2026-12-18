@@ -6,6 +6,7 @@ export interface GetStatisticsResponse {
     pendingDocuments: number;
     pendingMorbidityCount: number;
     pendingPreoperationalCount: number;
+    pendingFirmDocuments: number;
     permissions: PermissionsResponse;
 }
 

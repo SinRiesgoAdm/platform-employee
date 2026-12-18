@@ -10,6 +10,13 @@ export const API_ERROR_MESSAGES: Record<string, string> = {
     INVALID_FILE: 'El archivo proporcionado no es válido.',
     INVALID_DEVICE:
         'No se pudo registrar este dispositivo para notificaciones.',
+    DOCUMENT_NOT_FOUND: 'El documento no existe o no te pertenece.',
+    DOCUMENT_ALREADY_SIGNED: 'Este documento ya está firmado.',
+    ACTA_CLOSED: 'El acta ya está cerrada: solo se puede descargar.',
+    EMPLOYEE_WITHOUT_SIGNATURE:
+        'Primero registra tu firma en «Mis documentos».',
+    LARAVEL_ERROR:
+        'No se pudo procesar el documento. Intenta de nuevo en unos minutos.',
     PUSH_DISABLED:
         'Las notificaciones aún no están habilitadas en el servidor.',
 };

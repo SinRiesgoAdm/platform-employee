@@ -84,6 +84,16 @@ export const RouteDispatchDetailPage = lazy(() =>
         (m) => ({ default: m.RouteDispatchDetailPage }),
     ),
 );
+export const DocumentsFirmTypesPage = lazy(() =>
+    import('@/features/documents-firm/pages/documents-firm-types-page.tsx').then(
+        (m) => ({ default: m.DocumentsFirmTypesPage }),
+    ),
+);
+export const DocumentsFirmPage = lazy(() =>
+    import('@/features/documents-firm/pages/documents-firm-page.tsx').then(
+        (m) => ({ default: m.DocumentsFirmPage }),
+    ),
+);
 export const PreoperationalPage = lazy(() =>
     import('@/features/preoperational/pages/preoperational-page.tsx').then(
         (m) => ({ default: m.PreoperationalPage }),

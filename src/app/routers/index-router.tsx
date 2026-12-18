@@ -22,6 +22,8 @@ import {
     RouteDispatchDetailPage,
     PreoperationalPage,
     ProfileDocumentsPage,
+    DocumentsFirmTypesPage,
+    DocumentsFirmPage,
 } from './lazy-router';
 import {
     ProtectedRoute,
@@ -56,6 +58,10 @@ export const IndexRouter = createBrowserRouter([
                     {
                         path: 'dashboard/batteries',
                         element: <BatteriesDashboard />,
+                    },
+                    {
+                        path: 'dashboard/documents-firm',
+                        element: <DocumentsFirmTypesPage />,
                     },
                 ],
             },
@@ -118,6 +124,14 @@ export const IndexRouter = createBrowserRouter([
                 element: (
                     <ProtectedRoute>
                         <ProfileDocumentsPage />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: '/documents-firm/:origin',
+                element: (
+                    <ProtectedRoute>
+                        <DocumentsFirmPage />
                     </ProtectedRoute>
                 ),
             },

@@ -32,7 +32,6 @@ const EXCLUDED_SUCCESS_ROUTES = [
 const AUTH_ROUTES = ['/auth/enterprises', '/auth/login'];
 
 const MUTATION_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE'];
-
 const clientHttp = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
     headers: {
