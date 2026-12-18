@@ -51,7 +51,7 @@ export const useDashboardStore = create<DashboardStore>()((set, get) => ({
     getPendingAdditionalDataCount: () => get().pendingAdditionalDataCount,
     getPendingMorbidityCount: () => get().pendingMorbidityCount,
     getPendingPreoperationalCount: () => get().pendingPreoperationalCount,
-    getPendingDocumentCount: () => get().pendingAdditionalDataCount,
+    getPendingDocumentCount: () => get().pendingDocuments,
     getPermissionsCanInspections: () => get().canInspections,
     getPermissionsCanPreoperational: () => get().canPreoperational,
 
