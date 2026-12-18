@@ -22,11 +22,16 @@ import { useAuthStore } from '@/features/auth/store/auth-store.tsx';
 import { userInitials } from '@/features/profile/utils/utils.ts';
 import { logoutWithPushCleanup } from '@/features/notifications/utils/logout-with-push.ts';
 
-const routeBack = ['/dashboard/batteries', '/dashboard/preventive'];
+const routeBack = [
+    '/dashboard/batteries',
+    '/dashboard/preventive',
+    '/dashboard/documents-firm',
+];
 
 const nameLabel = {
     '/dashboard/batteries': 'baterías',
     '/dashboard/preventive': 'programas preventivos',
+    '/dashboard/documents-firm': 'firmar documentos',
 } as const;
 
 type DashboardRoute = keyof typeof nameLabel;
