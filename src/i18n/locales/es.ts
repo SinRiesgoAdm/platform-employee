@@ -56,3 +56,10 @@ export const titleAccessCodeWeak =
 export const titleAccessCodeMismatch = 'Los dos códigos no coinciden.';
 export const titleSaveAccessCode = 'Guardar e ingresar';
 export const titleSavingAccessCode = 'Guardando...';
+export const titleCurrentAccessCode = 'Código actual';
+export const titleMyAccessCodeHelp =
+    'Si crees que alguien lo conoce, cámbialo aquí. Necesitas el código con el que ingresas hoy.';
+export const titleChangeMyAccessCode = 'Cambiar código';
+export const titleSaveMyAccessCode = 'Guardar código';
+export const titleMyAccessCodeSame = 'Elige uno distinto al código actual.';
+export const titleCancel = 'Cancelar';

@@ -27,6 +27,7 @@ import { Separator } from '@base-ui/react/separator';
 import { useProfileEmployee } from '@/features/profile/hooks/useProfileEmployee.tsx';
 import { EmployeeProfileInfo } from '@/features/profile/components/employee-profile-info.tsx';
 import { InstallAppCard } from '@/features/profile/components/install-app-card.tsx';
+import { AccessCodeCard } from '@/features/profile/components/access-code-card.tsx';
 import { PushNotificationsCard } from '@/features/notifications/components/push-notifications-card.tsx';
 import { logoutWithPushCleanup } from '@/features/notifications/utils/logout-with-push.ts';
 
@@ -286,6 +287,7 @@ const ProfileEmployeePage = () => {
                         </div>
 
                         <div className="mt-6 space-y-3">
+                            <AccessCodeCard />
                             <InstallAppCard />
                             <PushNotificationsCard />
                         </div>
