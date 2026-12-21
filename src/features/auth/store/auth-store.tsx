@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { EmployeeLoginResponse } from '@/features/auth/types/auth-res.ts';
-import { loginAction } from '@/features/auth/action/login-action.ts';
 import { PWA_PRIVATE_CACHES } from '@/shared/constants/pwa-caches.ts';
 import { queryClient } from '@/shared/api/query-client.ts';
 import { requestPersistentStorage } from '@/shared/pwa/persistent-storage.ts';
@@ -31,7 +30,7 @@ type AuthStore = {
     isAuthenticated: () => boolean;
 
     // actions
-    login: (uid: string, enterpriseId: number) => Promise<boolean>;
+    startSession: (session: EmployeeLoginResponse) => void;
     updateAvatar: (avatarUrl: string) => void;
     logout: () => void;
     updateName: (name: string) => void;
@@ -55,19 +54,15 @@ export const useAuthStore = create<AuthStore>()(
             isPevActive: () => get().user?.pev === 1,
             isAuthenticated: () => get().authStatus === 'authenticated',
 
-            login: async (uid: string, enterpriseId: number) => {
-                const data = await loginAction(uid, enterpriseId);
-
+            startSession: (session: EmployeeLoginResponse) => {
                 set({
-                    user: data,
-                    token: data.token,
+                    user: session,
+                    token: session.token,
                     authStatus: 'authenticated',
                 });
 
                 // Ya hay datos del empleado que proteger
                 void requestPersistentStorage();
-
-                return true;
             },
             updateAvatar: (avatarUrl: string) => {
                 console.log(avatarUrl);

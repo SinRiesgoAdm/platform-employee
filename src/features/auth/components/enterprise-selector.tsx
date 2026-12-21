@@ -1,4 +1,4 @@
-import { ArrowLeft, Building2, ChevronRight, Loader2 } from 'lucide-react';
+import { ArrowLeft, Building2, ChevronRight } from 'lucide-react';
 import {
     Avatar,
     AvatarFallback,
@@ -9,25 +9,19 @@ import type { EmployeeEnterprise } from '@/features/auth/types/auth-res.ts';
 import {
     titleEmployeeChangeUidLogin,
     titleEmployeeChooseEnterpriseDescriptionLogin,
-    titleEmployeeEnteringLogin,
 } from '@/i18n/locales/es';
 
 interface Props {
     enterprises: EmployeeEnterprise[];
-    /** Empresa con la que se está iniciando sesión (muestra el spinner). */
-    selectingId: number | null;
-    onSelect: (enterpriseId: number) => void;
+    onSelect: (enterprise: EmployeeEnterprise) => void;
     onBack: () => void;
 }
 
 export const EnterpriseSelector = ({
     enterprises,
-    selectingId,
     onSelect,
     onBack,
 }: Props) => {
-    const isBusy = selectingId !== null;
-
     return (
         <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
@@ -39,9 +33,8 @@ export const EnterpriseSelector = ({
                     <li key={enterprise.id}>
                         <button
                             type="button"
-                            disabled={isBusy}
-                            onClick={() => onSelect(enterprise.id)}
-                            className="flex w-full items-center gap-3 rounded-xl border border-border/70 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+                            onClick={() => onSelect(enterprise)}
+                            className="flex w-full items-center gap-3 rounded-xl border border-border/70 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                             <Avatar className="size-11 rounded-lg after:rounded-lg">
                                 {enterprise.avatar && (
@@ -60,14 +53,7 @@ export const EnterpriseSelector = ({
                                 {enterprise.name}
                             </span>
 
-                            {selectingId === enterprise.id ? (
-                                <Loader2
-                                    className="h-4 w-4 shrink-0 animate-spin text-primary"
-                                    aria-label={titleEmployeeEnteringLogin}
-                                />
-                            ) : (
-                                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-                            )}
+                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                         </button>
                     </li>
                 ))}
@@ -77,7 +63,6 @@ export const EnterpriseSelector = ({
                 type="button"
                 variant="ghost"
                 size="sm"
-                disabled={isBusy}
                 onClick={onBack}
                 className="text-muted-foreground"
             >

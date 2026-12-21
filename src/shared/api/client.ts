@@ -22,6 +22,7 @@ interface ApiErrorResponse {
 const EXCLUDED_SUCCESS_ROUTES = [
     '/auth/enterprises',
     '/auth/login',
+    '/auth/access-code',
     '/auth/refresh',
     '/auth/logout',
     '/notifications/devices', // [5]
@@ -29,7 +30,7 @@ const EXCLUDED_SUCCESS_ROUTES = [
 ];
 
 // Pasos del inicio de sesión: ni toast de éxito ni «Sesión Expirada»
-const AUTH_ROUTES = ['/auth/enterprises', '/auth/login'];
+const AUTH_ROUTES = ['/auth/enterprises', '/auth/login', '/auth/access-code'];
 
 const MUTATION_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE'];
 const clientHttp = axios.create({
